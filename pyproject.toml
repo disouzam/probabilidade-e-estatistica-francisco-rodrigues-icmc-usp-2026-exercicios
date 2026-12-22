@@ -9,3 +9,8 @@ dependencies = [
 
 [tool.uv]
 exclude-newer = "30 days"
+
+[dependency-groups]
+dev = [
+    "prek>=0.5.11",
+]
