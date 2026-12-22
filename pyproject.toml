@@ -13,4 +13,5 @@ exclude-newer = "30 days"
 [dependency-groups]
 dev = [
     "prek>=0.5.11",
+    "ty>=0.0.108",
 ]
