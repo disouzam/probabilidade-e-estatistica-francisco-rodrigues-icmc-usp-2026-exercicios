@@ -7,6 +7,7 @@ requires-python = ">=3.15"
 dependencies = [
     "marimo>=0.25.2",
     "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
 ]
 
 [tool.uv]
