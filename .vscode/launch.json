@@ -15,7 +15,7 @@
             "consoleName": "Simple program to sum two numbers",
             "type": "debugpy",
             "request": "launch",
-            "module": "000_sum_two_numbers",
+            "module": "programs.topico_0_introducao_python.000_sum_two_numbers",
             "args": [
                 "${input:number_1}",
                 "${input:number_2}",
@@ -32,7 +32,7 @@
             "consoleName": "Simple program to check number signal",
             "type": "debugpy",
             "request": "launch",
-            "module": "001_check_number_signal",
+            "module": "programs.topico_0_introducao_python.001_check_number_signal",
             "args": [
                 "${input:number_1}",
                 "${input:verbose_option}"
@@ -48,7 +48,7 @@
             "consoleName": "Simple program to show all numbers up to n",
             "type": "debugpy",
             "request": "launch",
-            "module": "002_show_all_numbers_up_to_n",
+            "module": "programs.topico_0_introducao_python.002_show_all_numbers_up_to_n",
             "args": [
                 "${input:number_1}",
                 "${input:verbose_option}"
@@ -64,7 +64,7 @@
             "consoleName": "Simple program to show prime numbers from a to b",
             "type": "debugpy",
             "request": "launch",
-            "module": "003_show_prime_numbers_from_a_to_b",
+            "module": "programs.topico_0_introducao_python.003_show_prime_numbers_from_a_to_b",
             "args": [
                 "${input:number_1}",
                 "${input:number_2}",
@@ -81,7 +81,7 @@
             "consoleName": "Simple program to create a multiplication table for a given number",
             "type": "debugpy",
             "request": "launch",
-            "module": "004_multiplication_table",
+            "module": "programs.topico_0_introducao_python.004_multiplication_table",
             "args": [
                 "--multiplication-table-base",
                 "${input:number_1}",
@@ -99,7 +99,7 @@
             "consoleName": "Simple program to perform arithmetic operations",
             "type": "debugpy",
             "request": "launch",
-            "module": "005_arithmetic_operations",
+            "module": "programs.topico_0_introducao_python.005_arithmetic_operations",
             "args": [
                 "--number1",
                 "${input:number_1}",
