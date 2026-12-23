@@ -42,6 +42,22 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program to show all numbers up to n",
+            "consoleName": "Simple program to show all numbers up to n",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "002_show_all_numbers_up_to_n",
+            "args": [
+                "${input:number_1}",
+                "${input:verbose_option}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
