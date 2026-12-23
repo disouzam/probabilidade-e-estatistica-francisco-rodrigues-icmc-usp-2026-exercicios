@@ -203,6 +203,19 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program for Rock-Scissor-Paper game",
+            "consoleName": "Simple program for Rock-Scissor-Paper game",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.013_rock_scissor_paper",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
