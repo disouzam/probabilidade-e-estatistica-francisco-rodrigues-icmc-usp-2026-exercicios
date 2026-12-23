@@ -6,7 +6,9 @@
             "type": "debugpy",
             "request": "launch",
             "program": "${file}",
-            "console": "integratedTerminal"
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         },
         {
             "name": "Simple program to sum two numbers",
@@ -21,7 +23,9 @@
             ],
             "cwd": "${workspaceFolder}",
             "python": "${workspaceFolder}/.venv/Scripts/python.exe",
-            "console": "integratedTerminal"
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         },
         {
             "name": "Simple program to check number signal",
@@ -35,7 +39,9 @@
             ],
             "cwd": "${workspaceFolder}",
             "python": "${workspaceFolder}/.venv/Scripts/python.exe",
-            "console": "integratedTerminal"
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
