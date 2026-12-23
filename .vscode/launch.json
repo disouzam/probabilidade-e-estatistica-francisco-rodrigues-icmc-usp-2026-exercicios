@@ -75,6 +75,24 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program to create a multiplication table for a given number",
+            "consoleName": "Simple program to create a multiplication table for a given number",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "004_multiplication_table",
+            "args": [
+                "--multiplication-table-base",
+                "${input:number_1}",
+                "--multiplication-table-end",
+                "${input:number_2}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
