@@ -7,6 +7,34 @@
             "request": "launch",
             "program": "${file}",
             "console": "integratedTerminal"
+        },
+        {
+            "name": "Simple program to sum two numbers",
+            "consoleName": "Simple program to sum two numbers",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "000_sum_two_numbers",
+            "args": [
+                "${input:number_1}",
+                "${input:number_2}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "number_1",
+            "type": "promptString",
+            "description": "Enter the first number",
+            "default": "2"
+        },
+        {
+            "id": "number_2",
+            "type": "promptString",
+            "description": "Enter the second number",
+            "default": "3"
         }
     ]
 }
