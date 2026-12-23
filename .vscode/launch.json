@@ -93,6 +93,26 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program to perform arithmetic operations",
+            "consoleName": "Simple program to perform arithmetic operations",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "005_arithmetic_operations",
+            "args": [
+                "--number1",
+                "${input:number_1}",
+                "--operation",
+                "${input:operation}",
+                "--number2",
+                "${input:number_2}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
@@ -117,6 +137,22 @@
             "type": "promptString",
             "description": "Enter the second number",
             "default": "3"
+        },
+        {
+            "id": "operation",
+            "type": "pickString",
+            "description": "Enter arithmetic operation",
+            "options": [
+                "add",
+                "sub",
+                "mul",
+                "div",
+                "+",
+                "-",
+                "*",
+                "/"
+            ],
+            "default": "add"
         }
     ]
 }
