@@ -1,3 +1,4 @@
+# ruff: noqa: B018
 import marimo
 
 __generated_with = '0.25.2'
@@ -26,8 +27,9 @@ def _():
     import matplotlib.pyplot as plt
     import matplotlib.ticker as ticker
     import numpy as np
+    import plotly.express as px
 
-    return math, np, plt, ticker
+    return math, np, plt, px, ticker
 
 
 @app.cell(hide_code=True)
@@ -50,7 +52,7 @@ def _(math, np):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Plot data
+    # Plot data using matplotlib
     """)
     return
 
@@ -79,6 +81,111 @@ def _(format_pi, np, plt, ticker, x, y):
     ax1.tick_params(axis='y', labelsize=12)
 
     ax1.plot(x, y)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Plot data using plotly
+    """)
+    return
+
+
+@app.cell
+def _(np, px, x, y):
+    # Final formatting provided by AI Overview by Google
+
+    fig_plotly = px.line(
+        x=x,
+        y=y,
+        title='Sine function',
+        template='simple_white',
+    )
+
+    # 1. Refine curve thickness and hover display
+    fig_plotly.update_traces(
+        line=dict(width=2.5),
+        hovertemplate='x: %{x:.2f} rad<br>Sin(x): %{y:.2f}<extra></extra>',
+    )
+
+    # 2. Configure crossing axes, π ticks, faint grid, and margins
+    fig_plotly.update_layout(
+        title=dict(x=0.5, xanchor='center'),
+        margin=dict(r=85, t=70),  # Prevents 'x(radians)' and 'Sin(x)' from clipping
+        xaxis=dict(
+            title=None,
+            range=[min(x) - 0.3, max(x) + 0.3],
+            zeroline=True,
+            zerolinecolor='black',
+            zerolinewidth=1.5,
+            showline=False,
+            anchor='free',
+            position=0.5,
+            showgrid=True,
+            gridcolor='#EEEEEE',
+            tickmode='array',
+            tickvals=[
+                -2 * np.pi,
+                -1.5 * np.pi,
+                -np.pi,
+                -0.5 * np.pi,
+                0.5 * np.pi,
+                np.pi,
+                1.5 * np.pi,
+                2 * np.pi,
+            ],
+            ticktext=['-2π', '-3π/2', '-π', '-π/2', 'π/2', 'π', '3π/2', '2π'],
+        ),
+        yaxis=dict(
+            title=None,
+            range=[-1.15, 1.15],  # Keeps y=0 locked at position=0.5 with peak padding
+            zeroline=True,
+            zerolinecolor='black',
+            zerolinewidth=1.5,
+            showline=False,
+            anchor='free',
+            position=0.5,
+            showgrid=True,
+            gridcolor='#EEEEEE',
+            tickmode='array',
+            tickvals=[-1, -0.5, 0.5, 1],  # Skips 0 so it doesn't collide with the X-axis
+        ),
+    )
+
+    # 3. Place 'x(radians)' cleanly at the right tip of the X-axis
+    fig_plotly.add_annotation(
+        x=max(x) + 0.3,
+        y=0,
+        text='x(radians)',
+        showarrow=False,
+        xanchor='left',
+        yanchor='middle',
+        xshift=6,
+        font=dict(size=13, color='black'),
+    )
+
+    # 4. Place 'Sin(x)' cleanly at the top tip of the Y-axis
+    fig_plotly.add_annotation(
+        x=0,
+        y=1.15,
+        text='Sin(x)',
+        showarrow=False,
+        xanchor='center',
+        yanchor='bottom',
+        yshift=6,
+        font=dict(size=13, color='black'),
+    )
+
+    fig_plotly
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Auxiliary functions
+    """)
     return
 
 
