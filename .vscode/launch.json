@@ -188,6 +188,21 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program for Fibonacci sequence",
+            "consoleName": "Simple program for Fibonacci sequence",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.010_fibonacci_sequence",
+            "args": [
+                "${input:terms}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
@@ -229,6 +244,12 @@
             "id": "time",
             "type": "promptString",
             "description": "Enter the time for the regressive timer",
+            "default": "10"
+        },
+        {
+            "id": "terms",
+            "type": "promptString",
+            "description": "Enter the number of terms for the Fibonacci sequence",
             "default": "10"
         }
     ]
