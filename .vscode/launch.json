@@ -158,18 +158,44 @@
             "console": "integratedTerminal",
             "stopOnEntry": false,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program for regressive timer",
+            "consoleName": "Simple program for regressive timer",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.008_regressive_timer",
+            "args": [
+                "${input:time}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": false,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to pick a list of numbers",
+            "consoleName": "Simple program to pick a list of numbers",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.009_pick_a_list_of_numbers",
+            "args": [
+                "${input:infinite_input}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
         {
-            "id": "verbose_option",
-            "type": "pickString",
-            "description": "Enter verbose option",
-            "options": [
-                "",
-                "--verbose"
-            ],
-            "default": ""
+            "id": "infinite_input",
+            "type": "promptString",
+            "description": "Enter a list of numbers separated by spaces",
+            "default": "1 2 3"
         },
         {
             "id": "number_1",
