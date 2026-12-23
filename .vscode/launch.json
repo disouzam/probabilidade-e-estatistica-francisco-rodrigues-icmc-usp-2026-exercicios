@@ -58,6 +58,23 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program to show prime numbers from a to b",
+            "consoleName": "Simple program to show prime numbers from a to b",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "003_show_prime_numbers_from_a_to_b",
+            "args": [
+                "${input:number_1}",
+                "${input:number_2}",
+                "${input:verbose_option}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
