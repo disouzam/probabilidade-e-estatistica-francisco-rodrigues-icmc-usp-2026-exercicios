@@ -13,6 +13,18 @@ dependencies = [
 [tool.uv]
 exclude-newer = "30 days"
 
+[tool.ruff]
+indent-width = 4
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.format]
+indent-style = "space"
+line-ending = "lf"
+quote-style = "single"
+
 [dependency-groups]
 dev = [
     "prek>=0.5.11",
