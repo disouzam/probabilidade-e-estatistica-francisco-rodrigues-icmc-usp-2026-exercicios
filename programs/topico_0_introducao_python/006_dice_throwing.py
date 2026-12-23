@@ -21,6 +21,11 @@ def main() -> list[int]:
 
 if __name__ == '__main__':
     result = main()
+    print('Dice throw results:\n')
+    print(f'You rolled dice {len(result)} times')
+    print('Counts and percentages:')
     count = Counter(result)
+    percentage_counting = {k: f'{round(v / len(result) * 100, 2)}%' for k, v in count.items()}
     print(count)
+    print(percentage_counting)
     sys.exit(0)
