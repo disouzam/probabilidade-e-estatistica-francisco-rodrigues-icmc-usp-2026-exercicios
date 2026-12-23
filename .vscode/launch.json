@@ -16,7 +16,8 @@
             "module": "000_sum_two_numbers",
             "args": [
                 "${input:number_1}",
-                "${input:number_2}"
+                "${input:number_2}",
+                "${input:verbose_option}"
             ],
             "cwd": "${workspaceFolder}",
             "python": "${workspaceFolder}/.venv/Scripts/python.exe",
@@ -24,6 +25,16 @@
         }
     ],
     "inputs": [
+        {
+            "id": "verbose_option",
+            "type": "pickString",
+            "description": "Enter verbose option",
+            "options": [
+                "",
+                "--verbose"
+            ],
+            "default": ""
+        },
         {
             "id": "number_1",
             "type": "promptString",
