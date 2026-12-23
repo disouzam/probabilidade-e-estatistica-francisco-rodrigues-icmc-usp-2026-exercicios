@@ -1,4 +1,5 @@
 # ruff: noqa: B018
+
 import marimo
 
 __generated_with = '0.25.2'
@@ -28,8 +29,9 @@ def _():
     import matplotlib.ticker as ticker
     import numpy as np
     import plotly.express as px
+    import seaborn as sns
 
-    return math, np, plt, px, ticker
+    return math, np, plt, px, sns, ticker
 
 
 @app.cell(hide_code=True)
@@ -178,6 +180,67 @@ def _(np, px, x, y):
     )
 
     fig_plotly
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Plotting data using seaborn
+    """)
+    return
+
+
+@app.cell
+def _(np, plt, sns, ticker, x, y):
+    # Final formatting provided by AI Overview by Google
+    fig_seaborn, ax = plt.subplots(figsize=(10, 5))
+
+    # Plot sine wave
+    sns.lineplot(x=x, y=y, ax=ax, color='#2563eb', linewidth=2.5)
+
+    # Move axes to origin
+    ax.spines['left'].set_position(('data', 0))
+    ax.spines['bottom'].set_position(('data', 0))
+
+    # Hide unnecessary spines
+    ax.spines['right'].set_visible(False)
+    ax.spines['top'].set_visible(False)
+
+    # Style axes
+    ax.spines['left'].set_linewidth(1.2)
+    ax.spines['bottom'].set_linewidth(1.2)
+    ax.spines['left'].set_color('#374151')
+    ax.spines['bottom'].set_color('#374151')
+
+    # Axis labels
+    ax.set_xlabel('x (radians)', fontsize=12)
+    ax.set_ylabel('sin(x)', fontsize=12, rotation=0)
+
+    # Position labels near axis ends
+    ax.xaxis.set_label_coords(1.02, 0.48)
+    ax.yaxis.set_label_coords(0.48, 1.02)
+
+    # Mathematical tick formatting
+    ax.xaxis.set_major_locator(ticker.MultipleLocator(np.pi / 2))
+
+    ax.xaxis.set_major_formatter(
+        ticker.FuncFormatter(
+            lambda value, pos: '0' if np.isclose(value, 0) else rf'${value / np.pi:g}\pi$'
+        )
+    )
+
+    # Grid
+    ax.grid(True, linestyle='--', linewidth=0.6, alpha=0.35)
+
+    # Highlight origin
+    ax.scatter(0, 0, color='#dc2626', s=35, zorder=5)
+
+    # Title
+    ax.set_title('Sine Function', fontsize=15, fontweight='bold', pad=20)
+
+    plt.tight_layout()
+    plt.show()
     return
 
 
