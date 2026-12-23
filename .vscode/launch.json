@@ -143,6 +143,21 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program for regressive timer",
+            "consoleName": "Simple program for regressive timer",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.008_regressive_timer",
+            "args": [
+                "${input:time}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": false,
+            "justMyCode": true
         }
     ],
     "inputs": [
@@ -183,6 +198,12 @@
                 "/"
             ],
             "default": "add"
+        },
+        {
+            "id": "time",
+            "type": "promptString",
+            "description": "Enter the time for the regressive timer",
+            "default": "10"
         }
     ]
 }
