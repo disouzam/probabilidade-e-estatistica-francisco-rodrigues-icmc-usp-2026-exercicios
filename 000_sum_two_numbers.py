@@ -7,7 +7,7 @@ import sys
 from sys import argv
 
 
-def main() -> None:
+def main() -> float:
     parser = argparse.ArgumentParser(description="Sum two numbers")
 
     parser.add_argument("number1", type=float, help="First number to add")
