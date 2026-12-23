@@ -113,6 +113,19 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Simple program to simulate dice throwing",
+            "consoleName": "Simple program to simulate dice throwing",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.006_dice_throwing",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
