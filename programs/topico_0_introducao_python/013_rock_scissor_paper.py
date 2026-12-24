@@ -5,23 +5,45 @@ Emulate the Rock-Scissor-Paper game
 import random
 import sys
 
+ROCK = 'rock'
+SCISSOR = 'scissor'
+PAPER = 'paper'
+
+WIN_VALUE = 'win'
+LOSE = 'lose'
+DRAW = 'draw'
+
+QUIT = 'Quit'
+
 
 def main() -> dict[str, int]:
     print('Welcome to the Rock-Scissor-Paper game!')
-    prompt_message = 'Please enter your choice: rock(r), scissor(s), or paper(p) or q to quit.\n'
+    prompt_message = 'Please enter your choice:'
+    prompt_message += f' {ROCK.lower()}({ROCK.lower()[0]}), '
+    prompt_message += f' {SCISSOR.lower()}({SCISSOR.lower()[0]}), '
+    prompt_message += (
+        f'or {PAPER.lower()}({PAPER.lower()[0]}) or {{QUIT.lower()[0]}} to {QUIT.lower()}.\n'
+    )
     input_str = input(prompt_message)
 
-    results = {'win': 0, 'lose': 0, 'draw': 0}
-    choices = ['rock', 'scissor', 'paper']
+    results = {WIN_VALUE: 0, LOSE: 0, DRAW: 0}
+    choices = [ROCK, SCISSOR, PAPER]
 
-    while input_str.lower() != 'q':
-        if input_str.lower() in ['rock', 'r', 'scissor', 's', 'paper', 'p']:
-            if input_str.lower() in ['rock', 'r']:
-                player_choice = 'rock'
-            elif input_str.lower() in ['scissor', 's']:
-                player_choice = 'scissor'
+    while input_str.lower() != QUIT.lower()[0]:
+        if input_str.lower() in [
+            ROCK,
+            ROCK.lower()[0],
+            SCISSOR,
+            SCISSOR.lower()[0],
+            PAPER,
+            PAPER.lower()[0],
+        ]:
+            if input_str.lower() in [ROCK, ROCK.lower()[0]]:
+                player_choice = ROCK
+            elif input_str.lower() in [SCISSOR, SCISSOR.lower()[0]]:
+                player_choice = SCISSOR
             else:
-                player_choice = 'paper'
+                player_choice = PAPER
 
             print(f'You chose "{player_choice}"')
 
@@ -29,17 +51,17 @@ def main() -> dict[str, int]:
             print(f'Computer chose "{computer_choice}"')
 
             if player_choice == computer_choice:
-                results['draw'] += 1
+                results[DRAW] += 1
                 print("It's a draw!")
             elif (
-                (player_choice == 'rock' and computer_choice == 'scissor')
-                or (player_choice == 'scissor' and computer_choice == 'paper')
-                or (player_choice == 'paper' and computer_choice == 'rock')
+                (player_choice == ROCK and computer_choice == SCISSOR)
+                or (player_choice == SCISSOR and computer_choice == PAPER)
+                or (player_choice == PAPER and computer_choice == ROCK)
             ):
-                results['win'] += 1
+                results[WIN_VALUE] += 1
                 print('You win!')
             else:
-                results['lose'] += 1
+                results[LOSE] += 1
                 print('You lose!')
         else:
             print('Invalid choice.')
