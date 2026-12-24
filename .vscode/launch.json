@@ -216,6 +216,19 @@
             "console": "integratedTerminal",
             "stopOnEntry": true,
             "justMyCode": true
+        },
+        {
+            "name": "Notebook for Coin Toss experiments",
+            "consoleName": "Notebook for Coin Toss experiments",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "notebooks.topico_1_probabilidades.014_coin_toss_experiments",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
         }
     ],
     "inputs": [
