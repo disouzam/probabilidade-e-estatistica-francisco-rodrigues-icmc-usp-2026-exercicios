@@ -1,0 +1,269 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to sum two numbers",
+            "consoleName": "Simple program to sum two numbers",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.000_sum_two_numbers",
+            "args": [
+                "${input:number_1}",
+                "${input:number_2}",
+                "${input:verbose_option}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to check number signal",
+            "consoleName": "Simple program to check number signal",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.001_check_number_signal",
+            "args": [
+                "${input:number_1}",
+                "${input:verbose_option}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to show all numbers up to n",
+            "consoleName": "Simple program to show all numbers up to n",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.002_show_all_numbers_up_to_n",
+            "args": [
+                "${input:number_1}",
+                "${input:verbose_option}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to show prime numbers from a to b",
+            "consoleName": "Simple program to show prime numbers from a to b",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.003_show_prime_numbers_from_a_to_b",
+            "args": [
+                "${input:number_1}",
+                "${input:number_2}",
+                "${input:verbose_option}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to create a multiplication table for a given number",
+            "consoleName": "Simple program to create a multiplication table for a given number",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.004_multiplication_table",
+            "args": [
+                "--multiplication-table-base",
+                "${input:number_1}",
+                "--multiplication-table-end",
+                "${input:number_2}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to perform arithmetic operations",
+            "consoleName": "Simple program to perform arithmetic operations",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.005_arithmetic_operations",
+            "args": [
+                "--number1",
+                "${input:number_1}",
+                "--operation",
+                "${input:operation}",
+                "--number2",
+                "${input:number_2}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to simulate dice throwing",
+            "consoleName": "Simple program to simulate dice throwing",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.006_dice_throwing",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to check the largest number",
+            "consoleName": "Simple program to check the largest number",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.007_check_largest_number",
+            "args": [
+                "${input:number_1}",
+                "${input:number_2}",
+                "${input:verbose_option}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program for regressive timer",
+            "consoleName": "Simple program for regressive timer",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.008_regressive_timer",
+            "args": [
+                "${input:time}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": false,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program for regressive timer",
+            "consoleName": "Simple program for regressive timer",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.008_regressive_timer",
+            "args": [
+                "${input:time}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": false,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program to pick a list of numbers",
+            "consoleName": "Simple program to pick a list of numbers",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.009_pick_a_list_of_numbers",
+            "args": [
+                "${input:infinite_input}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program for Fibonacci sequence",
+            "consoleName": "Simple program for Fibonacci sequence",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.010_fibonacci_sequence",
+            "args": [
+                "${input:terms}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Simple program for Rock-Scissor-Paper game",
+            "consoleName": "Simple program for Rock-Scissor-Paper game",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "programs.topico_0_introducao_python.013_rock_scissor_paper",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "stopOnEntry": true,
+            "justMyCode": true
+        }
+    ],
+    "inputs": [
+        {
+            "id": "infinite_input",
+            "type": "promptString",
+            "description": "Enter a list of numbers separated by spaces",
+            "default": "1 2 3"
+        },
+        {
+            "id": "number_1",
+            "type": "promptString",
+            "description": "Enter the first number",
+            "default": "2"
+        },
+        {
+            "id": "number_2",
+            "type": "promptString",
+            "description": "Enter the second number",
+            "default": "3"
+        },
+        {
+            "id": "operation",
+            "type": "pickString",
+            "description": "Enter arithmetic operation",
+            "options": [
+                "add",
+                "sub",
+                "mul",
+                "div",
+                "+",
+                "-",
+                "*",
+                "/"
+            ],
+            "default": "add"
+        },
+        {
+            "id": "time",
+            "type": "promptString",
+            "description": "Enter the time for the regressive timer",
+            "default": "10"
+        },
+        {
+            "id": "terms",
+            "type": "promptString",
+            "description": "Enter the number of terms for the Fibonacci sequence",
+            "default": "10"
+        }
+    ]
+}

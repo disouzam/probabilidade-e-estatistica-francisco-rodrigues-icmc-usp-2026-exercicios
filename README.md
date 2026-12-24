@@ -1,6 +1,6 @@
 # Probabilidade e Estatística: Teoria, Simulação e Dados
 
-Repositório contendo exercícios do curso de extensão Probabilidade e Estatística: Teoria, Simulação e Dados, oferecido pelo professor Francisco Rodrigues, do ICMC-USP (São Carlos). 
+Repositório contendo exercícios do curso de extensão Probabilidade e Estatística: Teoria, Simulação e Dados, oferecido pelo professor Francisco Rodrigues, do ICMC-USP (São Carlos).
 
 Todo o conteúdo presente nesse repositório foi digitado por mim, ou como construção criativa para resolução dos exercícios ou como transcrição de partes de códigos de outras pessoas. Quando se fizer necessário, referências a links públicos serão anexados como comentários ou em documento à parte.
 
