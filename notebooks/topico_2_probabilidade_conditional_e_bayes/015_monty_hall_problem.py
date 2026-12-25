@@ -44,8 +44,7 @@ def _(np, plt, random, seed):
 
     for N in np.arange(1, Nmax, 10):
         vitoria = 0
-        derrota = 0
-        for i in range(0, N):
+        for _ in range(0, N):
             C = random.choice(portas)  # coloca o carro em uma porta
             X = random.choice(portas)  # seleciona uma porta
             if C != X:  # se carro não está na porta selecionada
