@@ -105,7 +105,12 @@ def _(NDArray, np):
             if self.seed is None:
                 np.random.seed(self.seed)
 
-            for _ in range(0, self.repetitions):
+            for r in range(0, self.repetitions):
+                print(
+                    f'Running repetion {r + 1} for {self.launches} launches...',
+                    end='\r',
+                    flush=True,
+                )
                 head_results = 0
                 for _ in range(0, self.launches):
                     result = np.random.choice(self.coin)
@@ -231,6 +236,10 @@ def _(CoinToss, datetime):
         f.write('Launches,Mean,StdDev,RawResults\n')
 
     for launches in range(min_launches, max_launches + 1):
+        if launches == min_launches:
+            print(f'Running experiments for {launches} launches...')
+        else:
+            print(f'\033[1ARunning experiments for {launches} launches...')
         coin_toss = CoinToss(launches=launches, repetitions=repetitions, seed=seed)
         coin_toss.run_experiment()
         mean, std_dev, raw_results = coin_toss.get_results()
