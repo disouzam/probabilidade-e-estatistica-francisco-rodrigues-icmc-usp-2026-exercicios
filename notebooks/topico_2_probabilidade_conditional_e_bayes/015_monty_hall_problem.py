@@ -24,16 +24,14 @@ def _():
     import random
     from random import seed
 
-    import matplotlib
     import numpy as np
-    from matplotlib import pyplot as plt
+    import plotly.graph_objects as go
 
-    print(matplotlib.__version__)
-    return np, plt, random, seed
+    return go, np, random, seed
 
 
 @app.cell
-def _(np, plt, random, seed):
+def _(np, random, seed):
     seed(100)
 
     # Code modified from https://github.com/prof-francisco-rodrigues/simulacao/blob/master/Monty-Hall.ipynb
@@ -63,13 +61,95 @@ def _(np, plt, random, seed):
             print(f'Proportion of wins: {win_proportion_list[-1]}')
             print(f'Number of games in last round: {number_of_games_list[-1]}')
             print('=' * 40, end='\n')
+    return number_of_games_list, win_proportion_list
 
-    plt.figure(figsize=(12, 8))
-    plt.plot(number_of_games_list, win_proportion_list, 'ro', label='Simulação: Muda a porta')
-    plt.axhline(y=2 / 3, color='blue', label='Prob. teórica com mudança de porta')
-    plt.ylim(0, 1.05)
-    plt.legend()
-    plt.show(block=True)
+
+@app.cell
+def _(go, number_of_games_list, win_proportion_list):
+    fig = go.Figure()
+
+    # Simulation results
+    fig.add_trace(
+        go.Scatter(
+            x=number_of_games_list,
+            y=win_proportion_list,
+            mode='markers',
+            name='Simulation (switch doors)',
+            marker=dict(color='#E45756', size=7, opacity=0.75, line=dict(color='white', width=0.5)),
+            hovertemplate=(
+                '<b>Number of games:</b> %{x:,}<br>'
+                '<b>Winning proportion:</b> %{y:.2%}'
+                '<extra></extra>'
+            ),
+        )
+    )
+
+    # Theoretical probability
+    fig.add_trace(
+        go.Scatter(
+            x=[min(number_of_games_list), max(number_of_games_list)],
+            y=[2 / 3, 2 / 3],
+            mode='lines',
+            name='Theoretical probability (66.67%)',
+            line=dict(color='#2563EB', width=2.5),
+            hovertemplate=('<b>Theoretical probability:</b> 66.67%<extra></extra>'),
+        )
+    )
+
+    # Layout
+    fig.update_layout(
+        title=dict(
+            text=(
+                '<b>Monty Hall Problem</b>'
+                '<br><sup>Simulated vs. theoretical winning probability'
+                ' when switching doors</sup>'
+            ),
+            x=0.5,
+            xanchor='center',
+            font=dict(size=22, color='#1F2937'),
+        ),
+        xaxis=dict(
+            title='Number of games',
+            showgrid=True,
+            range=[0, 2000],
+            gridcolor='#E5E7EB',
+            zeroline=False,
+            showline=True,
+            linecolor='#000',
+            tickformat=',d',
+            ticks='outside',
+        ),
+        yaxis=dict(
+            title='Winning probability',
+            range=[0, 1.05],
+            tickformat='.0%',
+            dtick=0.1,
+            showgrid=True,
+            gridcolor='#E5E7EB',
+            zeroline=False,
+            showline=True,
+            linecolor='#000',
+            ticks='outside',
+        ),
+        legend=dict(
+            orientation='h',
+            yanchor='bottom',
+            y=1.02,
+            xanchor='center',
+            x=0.5,
+            bgcolor='rgba(0,0,0,0)',
+        ),
+        template='plotly_white',
+        width=800,
+        height=600,
+        margin=dict(l=80, r=40, t=130, b=80),
+        font=dict(family='Arial', size=14, color='#374151'),
+        hovermode='closest',
+        plot_bgcolor='white',
+        paper_bgcolor='white',
+    )
+
+    fig.show()
     return
 
 
