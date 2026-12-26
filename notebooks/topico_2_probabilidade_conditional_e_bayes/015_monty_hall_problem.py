@@ -37,25 +37,35 @@ def _(np, plt, random, seed):
     seed(100)
 
     # Code modified from https://github.com/prof-francisco-rodrigues/simulacao/blob/master/Monty-Hall.ipynb
-    portas = [1, 2, 3]
-    Nmax = 2000
-    P = []  # armazena a fração de vitorias
-    vN = []  # armazena o numero de jogos
+    doors = [1, 2, 3]
+    maximum_number_of_games = 2000
+    replicate_trials = 5
+    win_proportion_list = []  # armazena a fração de vitorias
+    number_of_games_list = []  # armazena o numero de jogos
 
-    for N in np.arange(1, Nmax, 10):
-        vitoria = 0
-        for _ in range(0, N):
-            C = random.choice(portas)  # coloca o carro em uma porta
-            X = random.choice(portas)  # seleciona uma porta
-            if C != X:  # se carro não está na porta selecionada
-                # o apresendador irá abrir outra porta que tem o bode.
-                # Trocando a porta, ganha-se o carro.
-                vitoria = vitoria + 1
-        P.append(vitoria / N)
-        vN.append(N)
+    max_games_to_try: np.ndarray = np.arange(10, maximum_number_of_games, 10)
+    for current_max_games in max_games_to_try:
+        games_to_play: np.ndarray = np.arange(0, current_max_games)
+        for replicate_count in range(replicate_trials):
+            number_of_wins = 0
+            for _ in games_to_play:
+                car_door = random.choice(doors)  # coloca o carro em uma porta
+                user_choice_door = random.choice(doors)  # seleciona uma porta
+                if car_door != user_choice_door:  # se carro não está na porta selecionada
+                    # o apresendador irá abrir outra porta que tem o bode.
+                    # Trocando a porta, ganha-se o carro.
+                    number_of_wins = number_of_wins + 1
+            win_proportion_list.append(number_of_wins / current_max_games)
+            number_of_games_list.append(current_max_games)
+
+            print('=' * 40)
+            print(f'Replicate: {replicate_count + 1}')
+            print(f'Proportion of wins: {win_proportion_list[-1]}')
+            print(f'Number of games in last round: {number_of_games_list[-1]}')
+            print('=' * 40, end='\n')
 
     plt.figure(figsize=(12, 8))
-    plt.plot(vN, P, 'ro-', label='Simulação: Muda a porta')
+    plt.plot(number_of_games_list, win_proportion_list, 'ro', label='Simulação: Muda a porta')
     plt.axhline(y=2 / 3, color='blue', label='Prob. teórica com mudança de porta')
     plt.ylim(0, 1.05)
     plt.legend()
